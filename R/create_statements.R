@@ -28,6 +28,17 @@ create_statements <- function(
   language <- NULL
   value <- NULL
   retire <- NULL
+  category <- NULL
+  correct <- NULL
+  explanation <- NULL
+  interrogation <- NULL
+  item <- NULL
+  keywords <- NULL
+  letter <- NULL
+  modifications <- NULL
+  number <- NULL
+  proposition <- NULL
+  weight <- NULL
   
   selected <- propositions |>
     dplyr::filter(
@@ -80,7 +91,16 @@ create_statements <- function(
         falsenbr == 1 ~ 1 - value,
         TRUE ~ value
       ),
-      interrogation = interrogation
+      interrogation = interrogation,
+      category = base::toupper(letter),
+      weight = correct
+    ) |>
+    dplyr::select(
+      number,letter,item,
+      type,document,language,modifications,
+      interrogation,proposition,value,scale,
+      explanation,keywords,correct,category,
+      weight
     )
   
   return(exercise)

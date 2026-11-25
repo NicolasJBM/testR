@@ -15,6 +15,8 @@ export(permute_sections)
 export(prepare_evaluation)
 export(record_version)
 export(set_question_parameters)
+export(statements_to_truefalse)
+export(translate_exercise)
 export(update_test_parameters)
 importFrom(chartR,
   draw_composition_barchart,

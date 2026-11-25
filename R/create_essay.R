@@ -58,7 +58,8 @@ create_essay <- function(propositions, codes, interrogation){
       letter = extendedleters[base::seq_len(base::nrow(exercise))],
       correct = value,
       interrogation = interrogation,
-      category = "", weight = 0
+      category = base::toupper(letter),
+      weight = correct
     ) |>
     dplyr::select(
       number, letter, item,

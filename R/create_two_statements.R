@@ -25,6 +25,17 @@ create_two_statements <- function(
   tmp <- NULL
   value <- NULL
   retire <- NULL
+  category <- NULL
+  correct <- NULL
+  explanation <- NULL
+  interrogation <- NULL
+  item <- NULL
+  keywords <- NULL
+  letter <- NULL
+  modifications <- NULL
+  number <- NULL
+  proposition <- NULL
+  weight <- NULL
   
   selected <- propositions |>
     dplyr::filter(
@@ -65,7 +76,14 @@ create_two_statements <- function(
       interrogation = "Are both statement false? Is statement one true while statement two is false? The opposite? Or are they both true?",
       proposition = "", value = c(1, 1, base::rep(0, 6)),
       scale = "", explanation = "", keywords = "", correct = 0
-    )
+    ) |>
+      dplyr::select(
+        number,letter,item,
+        type,document,language,modifications,
+        interrogation,proposition,value,scale,
+        explanation,keywords,correct,category,
+        weight
+      )
     
   }
   return(exercise)

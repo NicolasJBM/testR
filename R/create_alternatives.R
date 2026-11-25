@@ -28,6 +28,18 @@ create_alternatives <- function(
   retire <- NULL
   keywords <- NULL
   item <- NULL
+  category <- NULL
+  correct <- NULL
+  document <- NULL
+  explanation <- NULL
+  interrogation <- NULL
+  item <- NULL
+  keywords <- NULL
+  letter <- NULL
+  modifications <- NULL
+  number <- NULL
+  proposition <- NULL
+  weight <- NULL
   
   interrogation <- situation[[1]]$interrogation
   correct_answer <- situation[[1]]$correct
@@ -86,7 +98,16 @@ create_alternatives <- function(
       number = base::seq_len(altnbr),
       letter = base::letters[base::seq_len(altnbr)],
       correct = value,
-      interrogation = interrogation
+      interrogation = interrogation,
+      category = base::toupper(letter),
+      weight = correct
+    ) |>
+    dplyr::select(
+      number,letter,item,
+      type,document,language,modifications,
+      interrogation,proposition,value,scale,
+      explanation,keywords,correct,category,
+      weight
     )
   
   return(exercise)

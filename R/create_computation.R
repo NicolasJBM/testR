@@ -24,6 +24,18 @@ create_computation <- function(propositions, codes, altnbr, interrogation, exclu
   code <- NULL
   retire <- NULL
   proposition <- NULL
+  category <- NULL
+  correct <- NULL
+  document <- NULL
+  explanation <- NULL
+  interrogation <- NULL
+  item <- NULL
+  keywords <- NULL
+  letter <- NULL
+  modifications <- NULL
+  number <- NULL
+  proposition <- NULL
+  weight <- NULL
   
   selected <- propositions |>
     dplyr::filter(
@@ -66,7 +78,16 @@ create_computation <- function(propositions, codes, altnbr, interrogation, exclu
       number = base::seq_len(slctaltnbr),
       letter = base::letters[base::seq_len(slctaltnbr)],
       correct = value,
-      interrogation = interrogation
+      interrogation = interrogation,
+      category = base::toupper(letter),
+      weight = correct
+    ) |>
+    dplyr::select(
+      number,letter,item,
+      type,document,language,modifications,
+      interrogation,proposition,value,scale,
+      explanation,keywords,correct,category,
+      weight
     )
   
   return(exercise)
