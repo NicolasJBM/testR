@@ -3,7 +3,7 @@
 #' @author Nicolas Mangin
 #' @description Function creating the different propositions as well as the explanation associated with a given version of a question in which two statements can be either true or false.
 #' @param propositions Tibble. Table from which statements and associated explanations are selected.
-#' @param outputs Character vector. List of output ids from that the selected statements should address.
+#' @param outcomes Character vector. List of outcome ids from that the selected statements should address.
 #' @return Tibble. Table containing all the information about the propositions (i.e. choices) made to the student.
 #' @importFrom dplyr bind_rows
 #' @importFrom dplyr case_when
@@ -16,11 +16,11 @@
 
 
 create_two_statements <- function(
-  propositions, outputs
+  propositions, outcomes
 ){
   
   type <- NULL
-  output <- NULL
+  outcome <- NULL
   language <- NULL
   tmp <- NULL
   value <- NULL
@@ -40,7 +40,7 @@ create_two_statements <- function(
   selected <- propositions |>
     dplyr::filter(
       type == "Statements",
-      output %in% outputs,
+      outcome %in% outcomes,
       retire == FALSE
     )
   
@@ -71,7 +71,7 @@ create_two_statements <- function(
     exercise <- tibble::tibble(
       number = c(1,1,2,2,3,3,4,4),
       letter = c("a","a","b","b","c","c","d","d"),
-      item = 1:8, code = "", type = "", output = "",
+      item = 1:8, code = "", type = "", outcome = "",
       language = "", modifications = 0,
       interrogation = "Are both statement false? Is statement one true while statement two is false? The opposite? Or are they both true?",
       proposition = "", value = c(1, 1, base::rep(0, 6)),
@@ -79,7 +79,7 @@ create_two_statements <- function(
     ) |>
       dplyr::select(
         number,letter,item,
-        type,output,language,modifications,
+        type,outcome,language,modifications,
         interrogation,proposition,value,scale,
         explanation,keywords,correct,category,
         weight

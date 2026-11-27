@@ -4,12 +4,12 @@
 \alias{create_two_statements}
 \title{Create a two-statements question}
 \usage{
-create_two_statements(propositions, outputs)
+create_two_statements(propositions, outcomes)
 }
 \arguments{
 \item{propositions}{Tibble. Table from which statements and associated explanations are selected.}
 
-\item{outputs}{Character vector. List of output ids from that the selected statements should address.}
+\item{outcomes}{Character vector. List of outcome ids from that the selected statements should address.}
 }
 \value{
 Tibble. Table containing all the information about the propositions (i.e. choices) made to the student.

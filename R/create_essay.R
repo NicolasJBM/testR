@@ -23,7 +23,7 @@ create_essay <- function(propositions, codes, interrogation){
   retire <- NULL
   category <- NULL
   correct <- NULL
-  output <- NULL
+  outcome <- NULL
   explanation <- NULL
   item <- NULL
   keywords <- NULL
@@ -42,7 +42,7 @@ create_essay <- function(propositions, codes, interrogation){
   
   if (base::nrow(exercise) == 0){
     exercise <- tibble::tibble(
-      item = "", code = "", type = "", output = "",
+      item = "", code = "", type = "", outcome = "",
       language = "", modifications = 0,
       proposition = "", value = 1, scale = "",
       explanation = "", keywords = "", category = ""
@@ -63,7 +63,7 @@ create_essay <- function(propositions, codes, interrogation){
     ) |>
     dplyr::select(
       number, letter, item,
-      type, output, language, modifications,
+      type, outcome, language, modifications,
       interrogation, proposition, value, scale,
       explanation, keywords, correct, category,
       weight

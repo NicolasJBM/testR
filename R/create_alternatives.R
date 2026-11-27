@@ -30,7 +30,7 @@ create_alternatives <- function(
   item <- NULL
   category <- NULL
   correct <- NULL
-  output <- NULL
+  outcome <- NULL
   explanation <- NULL
   interrogation <- NULL
   item <- NULL
@@ -84,7 +84,7 @@ create_alternatives <- function(
   } else {
     
     exercise <- tibble::tibble(
-      item = 1:altnbr, code = "", type = "", output = "",
+      item = 1:altnbr, code = "", type = "", outcome = "",
       language = "", modifications = 0,
       proposition = "", value = c(1, base::rep(0, (altnbr-1))), scale = "",
       explanation = "", keywords = ""
@@ -104,7 +104,7 @@ create_alternatives <- function(
     ) |>
     dplyr::select(
       number,letter,item,
-      type,output,language,modifications,
+      type,outcome,language,modifications,
       interrogation,proposition,value,scale,
       explanation,keywords,correct,category,
       weight
