@@ -4,12 +4,12 @@
 \alias{create_statements}
 \title{Create a single or multiple true or false statement selection question}
 \usage{
-create_statements(propositions, documents, altnbr, truenbr, indication = TRUE)
+create_statements(propositions, outputs, altnbr, truenbr, indication = TRUE)
 }
 \arguments{
 \item{propositions}{Tibble. Table from which items (statements) and associated explanations are selected.}
 
-\item{documents}{Character vector. List of document ids from that the selected statements should address.}
+\item{outputs}{Character vector. List of output ids from that the selected statements should address.}
 
 \item{altnbr}{Integer. Number of propositions (i.e. choices) to offer to the student.}
 
