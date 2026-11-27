@@ -3,7 +3,7 @@
 #' @author Nicolas Mangin
 #' @description Function creating the interrogation and different propositions as well as the feedback associated with a given version of a question based on either true or false statements.
 #' @param propositions Tibble. Table from which items (statements) and associated explanations are selected.
-#' @param documents Character vector. List of document ids from that the selected statements should address.
+#' @param outputs Character vector. List of output ids from that the selected statements should address.
 #' @param altnbr Integer. Number of propositions (i.e. choices) to offer to the student.
 #' @param truenbr Integer. Number of true propositions (i.e. choices) to offer to the student.
 #' @param indication Logical. Whether the number of alternatives to select should be specified in the question.
@@ -20,11 +20,11 @@
 
 
 create_statements <- function(
-  propositions, documents, altnbr, truenbr, indication = TRUE
+  propositions, outputs, altnbr, truenbr, indication = TRUE
 ){
   
   type <- NULL
-  document <- NULL
+  output <- NULL
   language <- NULL
   value <- NULL
   retire <- NULL
@@ -43,7 +43,7 @@ create_statements <- function(
   selected <- propositions |>
     dplyr::filter(
       type == "Statements",
-      document %in% documents,
+      output %in% outputs,
       retire == FALSE
     )
   
@@ -66,7 +66,7 @@ create_statements <- function(
   } else {
     
     exercise <- tibble::tibble(
-      item = 1:altnbr, code = "", type = "", document = "",
+      item = 1:altnbr, code = "", type = "", output = "",
       language = "", modifications = 0,
       proposition = "", value = c(1, base::rep(0, (altnbr-1))), scale = "",
       explanation = "", keywords = ""
@@ -97,7 +97,7 @@ create_statements <- function(
     ) |>
     dplyr::select(
       number,letter,item,
-      type,document,language,modifications,
+      type,output,language,modifications,
       interrogation,proposition,value,scale,
       explanation,keywords,correct,category,
       weight

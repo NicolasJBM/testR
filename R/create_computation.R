@@ -26,7 +26,7 @@ create_computation <- function(propositions, codes, altnbr, interrogation, exclu
   proposition <- NULL
   category <- NULL
   correct <- NULL
-  document <- NULL
+  output <- NULL
   explanation <- NULL
   interrogation <- NULL
   item <- NULL
@@ -84,7 +84,7 @@ create_computation <- function(propositions, codes, altnbr, interrogation, exclu
     ) |>
     dplyr::select(
       number,letter,item,
-      type,document,language,modifications,
+      type,output,language,modifications,
       interrogation,proposition,value,scale,
       explanation,keywords,correct,category,
       weight
