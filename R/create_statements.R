@@ -99,7 +99,7 @@ create_statements <- function(
       number,letter,item,
       type,outcome,language,modifications,
       interrogation,proposition,value,scale,
-      explanation,keywords,correct,category,
+      explanation,keywords,category,correct,
       weight
     )
   

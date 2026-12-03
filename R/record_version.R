@@ -35,14 +35,15 @@ record_version <- function(record_solution, test, version, exercise){
     exercise <- exercise |>
       dplyr::mutate(
         test = test,
-        version = version,
-        weight = NA
+        version = version
       ) |>
       dplyr::select(
-        test, version, number, letter,
-        item, type, document, language, modifications,
+        test, version,
+        number, letter, item,
+        type, outcome, language, modifications,
         interrogation, proposition, value, scale,
-        explanation, keywords, correct, weight
+        explanation, keywords, category, correct,
+        weight
       )
     utils::write.csv(exercise, feedback_path, row.names = FALSE)
   }

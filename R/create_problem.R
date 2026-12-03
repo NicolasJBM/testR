@@ -65,7 +65,7 @@ create_problem <- function(propositions, codes, interrogation){
       number, letter, item,
       type, outcome, language, modifications,
       interrogation, proposition, value, scale,
-      explanation, keywords, correct, category,
+      explanation, keywords, category, correct,
       weight
     )
   

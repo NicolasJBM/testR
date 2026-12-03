@@ -86,7 +86,7 @@ create_computation <- function(propositions, codes, altnbr, interrogation, exclu
       number,letter,item,
       type,outcome,language,modifications,
       interrogation,proposition,value,scale,
-      explanation,keywords,correct,category,
+      explanation,keywords,category,correct,
       weight
     )
   
