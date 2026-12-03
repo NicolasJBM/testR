@@ -17,7 +17,7 @@ record_version <- function(record_solution, test, version, exercise){
   letter <- NULL
   item <- NULL
   type <- NULL
-  document <- NULL
+  outcome <- NULL
   language <- NULL
   modifications <- NULL
   interrogation <- NULL
@@ -25,6 +25,7 @@ record_version <- function(record_solution, test, version, exercise){
   value <- NULL
   explanation <- NULL
   keywords <- NULL
+  category <- NULL
   correct <- NULL
   weight <- NULL
   
