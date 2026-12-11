@@ -28,7 +28,6 @@ create_computation <- function(propositions, codes, altnbr, interrogation, exclu
   correct <- NULL
   outcome <- NULL
   explanation <- NULL
-  interrogation <- NULL
   item <- NULL
   keywords <- NULL
   letter <- NULL
